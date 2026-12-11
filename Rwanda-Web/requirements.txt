@@ -1,0 +1,11 @@
+duckdb
+pandas
+pyarrow
+requests
+warcio
+beautifulsoup4
+pyspark
+scikit-learn
+matplotlib
+seaborn
+jupyter

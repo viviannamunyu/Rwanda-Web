@@ -1,0 +1,19 @@
+# Data files are not committed to GitHub
+data/bronze/*
+data/silver/*
+data/processed/*
+!data/bronze/.gitkeep
+!data/silver/.gitkeep
+!data/processed/.gitkeep
+
+# Python and notebooks
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Local logs and OS files
+*.log
+.DS_Store
