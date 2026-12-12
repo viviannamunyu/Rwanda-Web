@@ -171,7 +171,13 @@ def fetch_warc_record(
 
     url = base.rstrip("/") + "/" + warc_filename.lstrip("/")
     headers = {"Range": f"bytes={offset}-{offset + length - 1}"}
-    response = session.get(url, headers=headers, timeout=90)
+    for attempt in range(4):
+        response = session.get(url, headers=headers, timeout=90)
+        if response.status_code != 503 or attempt == 3:
+            break
+        response.close()
+        time.sleep(2 ** (attempt + 1))
+
     response.raise_for_status()
 
     # A server should honour Range. Refuse a full-file response to avoid
